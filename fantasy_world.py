@@ -1,5 +1,9 @@
 #!/usr/bin/python3
 
+# achievements
+# rules
+# fonts where else needed
+# Game loop \>
 # At the end not pass empty strings?
 # Number of pets counter
 # Health bars
@@ -28,7 +32,7 @@ class AchievementsList(Enum):
 
     Introduction:
         The chosen one -- for picking mystery option
-        The Undecisive -- failed checks more than 10 times
+        The Undecisive -- failed checks more than 3 times
 
     Dragon:
         Parent of the Dragon -- get your first dragon
@@ -79,11 +83,14 @@ class AchievementsList(Enum):
     UNDECISIVE = "Hard to pick"
 
     DRAGON_1 = "Parent of the Dragon"
-    UNICORN_1 = "My little Unicorn"
+    UNICORN_1 = "My Little Unicorn"
     GARDENER = "First Seedling"
+    CREATOR = "Creator"
 
     RESSURECT = "Back to Life"
     VEGAN = "Lieber Vegan"
+    DARWIN = "Darwin"
+    NOSECRETS = "No Secrets"
 
     # SECRET ACHIEVEMENTS;
     REBEL = "Rebel"
@@ -93,6 +100,9 @@ class AchievementsList(Enum):
 
 
 class Achievements:
+        TOTAL = 10
+        TOTAL_SECRET = 4
+        
         def __init__(self) -> None:
             self.player_achievements = []
             self.secret_achievements = []
@@ -110,20 +120,24 @@ class Achievements:
             print(f"*** New Badge '{achievement_title}' ", end='')
             print("was added to the collection ***\n")
 
+            if len(self.secret_achievements) == self.TOTAL_SECRET:
+                self.player_achievements.append(AchievementsList.NOSECRETS.value)
+
         def show_achievements(self) -> None:
-            print("-"*10)
-            print("Achievements collected ", end='')
-            print(f"{len(self.player_achievements)} / TOTAL: ")
-            print("{- ", end='')
+            print(".", "-"*10)
+            print("|    Achievements collected ", end='')
+            print(f"{len(self.player_achievements)} / {self.TOTAL}: ")
+            print("|    {- ", end='')
             print(*self.player_achievements, sep=", ", end='')
             print(" -}")
 
-            print("-"*10)
-            print("Secret Achievements collected ", end='')
-            print(f"{len(self.secret_achievements)} / TOTAL: ")
-            print("{~ ", end='')
+            print(".", "-"*10)
+            print("|    Secret Achievements collected ", end='')
+            print(f"{len(self.secret_achievements)} / {self.TOTAL_SECRET}: ")
+            print("|    {~ ", end='')
             print(*self.secret_achievements, sep=", ", end='')
-            print(" ~}\n")
+            print(" ~}")
+            print(".", "-"*10)
 
         def list_achievements(self) -> list[str]:
             return self.player_achievements
@@ -141,6 +155,8 @@ class Player:
         self.player_name = player_name
         self.title = title
         self.new_achievement = Achievements()
+        self.day = 0
+        self.creatures = []
 
         common_titles = [
             "Mr", "Mrs", "Ms", "Dr", "Prof", "Queen", "King"]
@@ -150,26 +166,26 @@ class Player:
             self.new_achievement.secret_unlock(AchievementsList.CREATIVE.value)
 
 
-    def player_info(self) -> None:
-        print("\nName:", self.title, self.player_name)
-        self.new_achievement.show_achievements()
-
     def rules(self) -> None:
-      #  print("\nTEEEEST", self.secret_achievements, "\n\n")
-       
         print("=== Welcome Wizard! ===")
         print("|| You are a wizard who is looking for pets ||")
         print("+++ Some rules +++")
         print(" ... \n")
         while True:
         # Handle achievements
-            answer = input("Do you accept terms and conditions? [y/n]: ")
+            print(".–––––––––––")
+            print("|      ")
+            answer = input("|      Do you accept ṱ̂e̔r͔ms̩ and co̬ͦnd͍it̲i̟oň̰s̬? [y/n]: ")
             if answer == "n" \
                 and AchievementsList.REBEL.value \
                     not in self.new_achievement.list_secret():
                 self.new_achievement.secret_unlock(AchievementsList.REBEL.value)
             elif answer != "y":
-                print("Yes or no? Y or N? y or n?")
+               # print("|      Yes or no? Y or N? y or n?")
+                print(
+                    "\n .––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[        Yes or no? Y or N? y or n?        ]" \
+                    "\n ˚––––––––––––––––––––––––––––––––––––––––˚\n")
             else:
                 print()
                 break
@@ -178,16 +194,20 @@ class Player:
 
     def introduction(self) -> None:
         availiable_powers = ["water", "fire", "earth", "air"]
-        self.farm_name = input("\nCast the Farm name: ")
+        self.farm_name = input("|      Caͤs̜t̟ ẗ̪he̒ F̔a̒rm̫ n̲a͉͛m̫ͥe:̹ ")
+        print("|      ")
+        print(".––––––––––")
         count = 0
 
         while True:
-            print("Pick a special power: ", end='')
-            print(*availiable_powers, sep=', ', end= ' ')
-            print("or mystery ~power will pick YOU instead~")
-            self.special_powers = input()
+            print("\n.––––––––––")
+            print("|      ")
+            print("|      Pick a special power: wͤa̎̋ṱ̂̃eͥ̋rͥ, fi̖͊̄rͧͭe͛̆ͅ, eͤa̼͓ͩ̉rt̒h̪̲ͮ, ai͕̎ͦr̺̰͆̀", end='')
+            print("or m̺y̭ś͙̜t̔er͙͂̋y̮ ~power will pick Y͎̽O̳̯͌U̪ instead~")
+            self.special_powers = input("|      ")
             if self.special_powers == "mystery":
-                print("\n...Your power is...", end="")
+                print("|      ")
+                print("|      .̻̊.͓.̟̃͋Ÿ̮o̍u̗̩ͮr͈͇̄ p̋o̤w̦̜e̜̲͛ͭr̪͚ͫͬ i̭̒s̄.̼.͖͈.͖͚͌ͪ", end="")
                 self.special_powers = random.choice(availiable_powers)
                 print(f"{self.special_powers.capitalize()}!")
 
@@ -195,48 +215,120 @@ class Player:
 
             elif self.special_powers not in availiable_powers:
                 count += 1
-                print("Wizard Hint: Choose one from the list\n")
-                if count == 10:
+                #print("Wizard Hint: Choose one from the list\n")
+                print(
+                    "\n .–––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[        Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Choose one from the list        ]" \
+                    "\n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––˚\n")
+                if count == 3:
                     self.new_achievement.unlock(AchievementsList.UNDECISIVE.value)
                 continue
             else:
-                print(f"\nYour power is {self.special_powers.capitalize()}!\n")
+                print("|      ")
+                print(f"|      Yͩo̠ur͌ p̘̋o͗w̓er iͭš {self.special_powers.capitalize()}!")
+                print("|      ")
             break
 
-        print("How well can you handle magical creatures?")
+        print(".––––––––––")
+        print("|      ")
+        print("|      How well can you handle m̥a̭gͨi͂c̤a͗l̲̍ creatures?")
         while True:
             try:
-                experience = int(input("On a scale from 1-10: "))
+                experience = int(input("|      On a scale from 1-10: "))
             except ValueError:
-                print("Wizards are furious. You tried to deceive the scale")
-                print("Wizard Hint: only numbers are accepted")
+                #print("Wizards are furious. You tried to deceive the scale")
+                #print("Wizard Hint: only numbers are accepted")
+                print(
+                    "\n .––––––––––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[     Wizards are furious. You tried to deceive the scale    ]" \
+                    "\n[           Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Only numbers are accepted           ]" \
+                    "\n ˚––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
             else:
+                print("|      ")
                 if experience == 100 \
                     and AchievementsList.WHISPERER.value not in self.new_achievement.list_secret():
                     self.new_achievement.secret_unlock(AchievementsList.WHISPERER.value)
                 elif 8 < experience <= 10:
-                    print(f"Category '{Category.MASTER.value}'")
+                    print(f"|      C͇̱̏at̟͌͛e̯͑ͮg̾ͧo͉r̰̤y̥̝̋ '{Category.MASTER.value}'")
                 elif 6 < experience <= 8:
-                    print(f"Category '{Category.ADVANCED.value}'")
+                    print(f"|      C̥͛a̦ͭt̟̏e͙go̊r̠y͖͊ '{Category.ADVANCED.value}'")
                 elif 3 < experience <= 6:
-                    print(f"Category '{Category.LEARNER.value}'")
+                    print(f"|      Caͪt̟ͮe̠g͉o͔ͯr͛y̙ '{Category.LEARNER.value}'")
                 elif 0 < experience <= 3:
-                    print(f"Category '{Category.BEGINNER.value}'")
+                    print(f"|      C̮̃a͍t͕egoṙ͓y̖̔ '{Category.BEGINNER.value}'")
                 else:
-                    print(f"Wizard Hint: {self.player_name}, please choose a number from 1 to 10")
+                    #print(f"Wizard Hint: {self.player_name}, please choose a number from 1 to 10")
+                    print(
+                        "\n .–––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Please pick an availiable number    ]" \
+                        "\n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––˚")
                     continue
+                print("|      ")
+                print(".__________ …")
                 break
 
 
     def show_progress(self) -> None:
         self.day += 1
-        print(f"== Diary Day {self.day} ===")
+       # print(f"== Diary Day {self.day} ===")
         # Having separate lists?
-        print(f"Your creature friends: {self.creatures}")
-        print(f"Number of creatures: {len(self.creatures)}")
+        #self.creatures = Loop.my_pets(self)
+        if "Parent of the Dragon" in self.new_achievement.player_achievements:
+            self.creatures.append("D̟̼͌̆ŕ̰̻ͩa̻͎gͯ̍o̗̼ͥǹ̩̂ͅš̰̠")
+        if "My Little Unicorn" in self.new_achievement.player_achievements:
+            self.creatures.append("Ȕͅni̠c͖ͥ͑ͅȍ̠r̫̩ͪn̖s̘")
+        if "First Seedling" in self.new_achievement.player_achievements:
+            self.creatures.append("P̼̼͐l͎ǎ̞̅n̄t͔̍sͣ̿")
+        if "Creator" in self.new_achievement.player_achievements:
+            self.creatures.append("Anĩ̲͚̌m̥al̎s̗͕͒")
+
+
+      
+      #  print(f"Your creature friends: {self.creatures}")
+       # print(f"Number of creatures: {len(self.creatures)}")
         # Depends on the number of creatures and average level of the animals
-        print(f"Level of the Farm: {self.farm_level}")
-        print(f"Last unlocked achievement: {self.achievements[-1]}")
+        if len(self.creatures) > 10:
+            self.farm_level = 3
+        elif len(self.creatures) > 5:
+            self.farm_level = 2
+        elif len(self.creatures) == 0:
+            self.farm_level = 0
+        else:
+            self.farm_level = 1
+       # print(f"Level of the Farm: {self.farm_level}")
+      #  print("Wizard Hint: The more pets you have, the higher is the level of your farm.")
+       # print(f"Last unlocked achievement: {self.achievements[-1]}")
+        print(
+            "\n  ._______________________________." \
+            "\n /  /\\                            \\" \
+            "\n(() )|                             \\" \
+            f"\n ˚…˚/|        D̬̃i̘a͕r̝̉y̐ D̝͐a͙y {self.day}           |" \
+            "\n     |                              |" \
+            "\n     |       Lͮe̼̎v̀el̤ oͩf̒ t͔̄h͙͛e F̦ͭa̓ͅrm͎ͩ:̌     |" \
+            f"\n     |             {self.farm_level}", end="")
+        print("                |" \
+            "\n     |                              |" \
+            "\n     |                              |" \
+            "\n     |      N̝̽űm͂ber̂ o͔f cͣre͇͌a͍tͅur̬ͩe̘ͭs̠:̞    |" \
+            f"\n     |             {len(self.creatures)}                |" \
+            "\n     |                              |" \
+            "\n     |     Y̝ou̙r cre̳͗aͮt̐ur̾e̥͊ f͚̐ři̺e͈ͭn͋d̑s͍͌:   |" \
+            "\n     !______________________________!"
+        )
+        for i in self.creatures:
+            print("\n            ", i)
+
+        print(
+            "\n     .______________________________." \
+            "\n     |                              |" \
+            "\n     !______________________________!"
+        )
+
+        print(
+            "\n .–––––––––––– *" \
+            "\n[    Ṅa̲̭ͬ̐m͖ͦͅe̫̽͌ͅ:", self.title, self.player_name
+            )
+        self.new_achievement.show_achievements()
 
 
 class Pets:
@@ -258,8 +350,12 @@ class Pets:
             try:
                 new_age = int(input())
             except ValueError:
-                print("Wizards of Eternity are unhappy.")
-                print("Wizard Hint: Time is measured in numbers only.\n")
+               # print("Wizards of Eternity are unhappy.")
+                print("\n" \
+                      "\n .–––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                      "\n[           Wizards of Eternity are unhappy           ]" \
+                      "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Time is measured in numbers only    ]" \
+                      "\n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––˚")
             else:
                 self.age += new_age
                 print(f"\n{self.creature_name} has aged by {new_age} days.")
@@ -297,10 +393,16 @@ class Pets:
                     food_choice = int(food_choice)
                 except (ValueError, TypeError):
                     print(f"{self.creature_name} is still hungry.")
-                    print("Wizard Hint: pick an availiable number\n")
+                    print("\n" \
+                        "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                        "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 else:
                     if not 0 <= food_choice <= options:
-                        print("Wizard Hint: pick an availiable number\n")
+                        print("\n" \
+                            "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                            "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                            "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                         continue
                     else:
                         break
@@ -314,7 +416,10 @@ class Pets:
                 self.potions()
             elif food_choice == 5:
                 print(f"{self.creature_name} quickly munched on some {opt[4].lower()}.")
-                print("Wizard Hint: you cannot give snacks two times in a row.")
+                print("\n" \
+                "\n .––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ you cannot give snacks two times in a row    ]" \
+                "\n ˚––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
                 self.snacks = 0
                 continue
             else:
@@ -355,16 +460,17 @@ class Dragon(Pets):
         self.creature_type = "Dragon"
         self.dragon_type = dragon_type
         self.player = player
-        self.player.new_achievement.unlock(AchievementsList.DRAGON_1.value)
+        if "Parent of the Dragon" not in self.player.new_achievement.player_achievements:
+            self.player.new_achievement.unlock(AchievementsList.DRAGON_1.value)
         self.snacks = 1
 
     def show(self) -> None:
         super().show()
-        print("Dragon Type:", self.dragon_type.capitalize())
+        print("|      Dragon Type:", self.dragon_type.capitalize())
 
     def feed(self) -> None:
         print("==== |^| ====")
-        print(f"{self.player.player_name}, you are in the dragon cave.")
+        print(f"|      {self.player.player_name}, you are in the dragon cave.")
         food_options = [
             "Meat", "Flowers", "Vegetables", "Potions", "Gold Coins"
         ]
@@ -378,14 +484,15 @@ class Unicorn(Pets):
         self.creature_type = "Unicorn"
         self.player = player
         self.uni_type = uni_type
-        self.player.new_achievement.unlock(AchievementsList.UNICORN_1.value)
+        if "My Little Unicorn" not in self.player.new_achievement.player_achievements:
+            self.player.new_achievement.unlock(AchievementsList.UNICORN_1.value)
 
     def show(self) -> None:
-        print("Unicorn type:", self.uni_type)
+        print("|      Unicorn type:", self.uni_type)
 
     def feed(self) -> None:
         print("---- /\\ ----")
-        print(f"{self.player.player_name}, you are in the unicorn fields.")
+        print(f"|      {self.player.player_name}, you are in the unicorn fields.")
         food_options = [
             "Clouds", "Flowers", "Vegetables", "Potions", "Apples"
         ]
@@ -399,38 +506,45 @@ class Plant(Pets):
         self.is_carnivor = False
         self.creature_type = "Plant"
         self.plant_type = plant_type
-        self.player.new_achievement.unlock(AchievementsList.GARDENER.value)
+        if "First Seedling" not in self.player.new_achievement.player_achievements:
+            self.player.new_achievement.unlock(AchievementsList.GARDENER.value)
 
     def show(self) -> None:
-        print(f"Plant Type: {self.plant_type}")
+        print(f"|      Plant Type: {self.plant_type}")
 
     def feed(self) -> None:
         print("++++ {*} ++++")
-        print(f"{self.player.player_name}, you are in the forest.")
+        print(f"|      {self.player.player_name}, you are in the forest.")
         opt = [
             "Water", "Minerals", "Sunlight", "Potions", "Bacon"
         ]
         count = 0
-        print(f"Feed your {self.creature_type}. Pick:")
+        print(f"|      Feed your {self.creature_type}. Pick:")
         while True:
             if self.snacks == 1:
-                print(f"0. Random, 1. {opt[0]} 2. {opt[1]}, 3. {opt[2]}, 4. {opt[3]}, 5. {opt[4]} or 'exit'")
+                print(f"|      0. Random, 1. {opt[0]} 2. {opt[1]}, 3. {opt[2]}, 4. {opt[3]}, 5. {opt[4]} or 'exit'")
                 options = 5
             else:
-                print(f"0. Random, 1. {opt[0]}, 2. {opt[1]}, 3. {opt[2]}, 4. {opt[3]} or 'exit'")
+                print(f"|      0. Random, 1. {opt[0]}, 2. {opt[1]}, 3. {opt[2]}, 4. {opt[3]} or 'exit'")
                 options = 4
             while True:
-                food_choice = input("Choose: ")
+                food_choice = input("|      Choose: ")
                 if food_choice == "exit":
                     return None
                 try:
                     food_choice = int(food_choice)
                 except (ValueError, TypeError):
-                    print(f"{self.creature_name} is still hungry.")
-                    print("Wizard Hint: pick an availiable number\n")
+                    print(f"|      {self.creature_name} is still hungry.")
+                    print(
+                        "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                        "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 else:
                     if not 0 <= food_choice <= options:
-                        print("Wizard Hint: pick an availiable number\n")
+                        print(
+                            "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                            "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                            "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                         continue
                     else:
                         break
@@ -445,8 +559,14 @@ class Plant(Pets):
                 self.potions()
                 count += 1
             elif food_choice == 5:
-                print(f"{self.creature_name} has tasted {opt[4].lower()}.")
-                print("Wizard Hint: now your plant is carnivorous.\n")
+                print(f"|      {self.creature_name} has tasted {opt[4].lower()}.")
+                print("|      Now your plant is carnivorous.\n")
+                #print("|      Wizard Hint: give it a few potions to feed it again.")
+                print(
+                    "\n .–––––––––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[               Now your plant is carnivorous               ]" \
+                    "\n[     Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Give it a few potions to feed it again   ]" \
+                    "\n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
                 self.is_carnivor = True
                 if AchievementsList.VEGAN.value \
                     not in self.player.new_achievement.list_achievements():
@@ -456,30 +576,304 @@ class Plant(Pets):
             else:
                 print(f"{self.creature_name} has consumed {opt[food_choice - 1].lower()}.")
             if count > 3 and self.is_carnivor:
-                print("Because of potions your plant is blooming!")
-                print("The flower also has teeth...")
+                print("|      Because of potions your plant is blooming!")
+                print("|      The flower also has teeth...")
                 self.snacks = 1
             print()
 
 
 class Animal(Pets):
-    pass
-# evolution
+    def __init__(self, player: Player, creature_type: str, \
+                 creature_name: str, animal_type: str, age: int=0) -> None:
+        super().__init__(player, creature_type, creature_name, age)
+        self.creature_type = "Animal"
+        self.animal_type = animal_type
+        if "Creator" not in self.player.new_achievement.player_achievements:
+            self.player.new_achievement.unlock(AchievementsList.CREATOR.value)
+        self.is_carnivore = False
+        self.evolved = False
+
+        carnivors = [
+            "Wolf", "Crocodile", "Bear",
+            "Tiger", "Owl"
+        ]
+        if self.animal_type in carnivors:
+            self.is_carnivore = True
+
+    def show(self) -> None:
+        super().show()
+        print(f"|      Animal Type: {self.animal_type.capitalize()}\n")
+
+    def feed(self) -> None:
+        print(r".... /%\ ....")
+        print(f"|      {self.player.player_name}, you are in the shelter.")
+        if self.is_carnivore:
+            food_options = [
+                "Meat", "Berries", "Sausages", "Potions", "Bones"
+            ]
+        else:
+            food_options = [
+                "Cornflakes", "Flowers", "Vegetables", "Potions", "Kausnacks"
+            ]
+        super().feed(food_options)
+
+    def evolution(self) -> None:
+        evolutions = [
+            "Glowing", "Mysterious", "Diamond",
+            "Firefly", ""
+        ]
+        if self.evolved:
+            raise ValueError(
+                "\n.––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––.\
+                \n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Your animal is already in its evolved form    ] \
+                \n ˚––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
+            #raise ValueError(f"|      Wizard Hint: {self.creature_name} is already in its evolved form")
+        
+        if self.age < 366:
+            raise ValueError(
+                            "\n .––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––.\
+                            \n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Animal should be older than a year to get evolved    ] \
+                            \n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
+            #raise ValueError("|      Wizard Hint: Animal should be older than a year to get evolved")
+        evolution = random.choice(evolutions)
+        self.animal_type = evolution + self.animal_type + "ling"
+        print(".–––––––––––.")
+        print("|      Your new evolved animal is:", self.animal_type.capitalize())
+        print(".–––––––––––.")
+        self.player.new_achievement.unlock(AchievementsList.DARWIN.value)
+        self.evolved = True
+
+class Loop:
+    def __init__(self) -> None:
+        self.player_list = []
+        self.dragon_list = []
+        self.unicorn_list = []
+        self.plant_list = []
+        self.animal_list = []
+
+    def my_pets(self) -> list[str]:
+        my_pets_dict = {
+            "Dragons:": self.dragon_list,
+            "Unicorns:": self.unicorn_list,
+            "Plants": self.plant_list,
+            "Animals:": self.animal_list,
+        }
+        self.all_pets = self.dragon_list + self.unicorn_list + self.plant_list + self.animal_list
+        return self.all_pets
+  
+    def main_loop(self) -> None:
+        self.print_banner()
+        print(".––––––––––")
+        print("|      ")
+        player_name = input("|      C̙a̩ͧs̲ť a n̐a͖m̈e̠: ")
+        print("|      ")
+        title = input("|      C̅a͆sͥt͉ͤ yo͆u̘ͯr̈ tͦi̋t̏l̺͆e̅:̩̽ ")
+        print("|      ")
+        self.new_player = self.create_player(player_name, title)
+
+        self.player_list.append(self.new_player)
+
+        self.new_player.introduction()
+        print()
+        self.new_player.rules()
+        while True:
+            inp = input(
+                "\n.__________." \
+                "\n|"
+                "\n|      List of possible actions:" \
+                "\n|      1. Create a pet" \
+                "\n|      2. Take care of existing pets" \
+                "\n|      3. Get progress info" \
+                "\n|      4. Read rules" \
+                "\n|      5. Quit the game" \
+                "\n|      Choose a number: "
+                "\n|"
+                "\n.__________.\n\n"
+            )
+            if not self.is_valid_input(inp):
+                print(
+                    "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                    "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
+                continue
+            else:
+                choice = int(inp)
+                if choice == 1:
+                    self.create_pets()
+            #    elif choice == 2:
+
+                elif choice == 3:
+                    self.new_player.show_progress()
+                #    self.new_player.player_info()
+
+              #  elif choice == 4:
+
+                elif choice == 5:
+                    break
+                else:
+                    print(
+                        "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[     Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ There is no such option    ]" \
+                        "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
+                    continue
+        self.print_goodbye(self.new_player)
+
+    def create_player(self, player_name: str, title: str) -> Player:
+        new_player = Player(player_name, title)
+        return new_player
+
+    def create_pets(self) -> None:
+        while True:
+            pet = input(
+                "\n.__________." \
+                "\n|"
+                "\n|      Get a new:" \
+                "\n|      1. Dragon" \
+                "\n|      2. Unicorn" \
+                "\n|      3. Plant" \
+                "\n|      4. Animal" \
+                "\n|      5. Quit" \
+                "\n|      Choose a number: " \
+                "\n|"
+                "\n.__________.\n\n"
+            )
+            if not self.is_valid_input(pet):
+                print(
+                    "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   ]" \
+                    "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
+                continue
+            else:
+                choice = int(pet)
+                if choice == 1:
+                    dr = self.create_dragon()
+                    self.dragon_list.append(dr.creature_name)
+                    print(".––––– +")
+                    print("|      Your Dragons:", ", ".join(d for d in self.dragon_list))
+                elif choice == 2:
+                    uni = self.create_unicorn()
+                    self.unicorn_list.append(uni.creature_name)
+                    print(".––––– ^")
+                    print("|      Your Unicorns:", ", ".join(u for u in self.unicorn_list))
+                elif choice == 3:
+                    pl = self.create_plant()
+                    self.plant_list.append(pl.creature_name)
+                    print(".––––– *")
+                    print("|      Your Plants:", ", ".join(p for p in self.plant_list))
+                elif choice == 4:
+                    an = self.create_animal()
+                    self.animal_list.append(an.creature_name)
+                    print(".––––– ≤")
+                    print("|      Your Animals:", ", ".join(a for a in self.animal_list))
+                elif choice == 5:
+                    break
+                else:
+                    print(
+                        "\n .–––––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[     Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ There is no such option    ]" \
+                        "\n ˚–––––––––––––––––––––––––––––––––––––––––––˚")
+                    continue
+
+    def create_dragon(self) -> Dragon:
+        print(".––––––––––– *")
+        dragon_name = input("\n|      Your new dragon is called: ")
+        dragon_types = ["fire", "bone", "ice"]
+        dragon_type = random.choice(dragon_types)
+        dragon_obj = Dragon(self.new_player, ..., dragon_name.capitalize(), 0, dragon_type)
+        return dragon_obj
+
+    def create_unicorn(self) -> Unicorn:
+        print(".––––––––––– *")
+        unicorn_name = input("\n|      Your new unicorn is called: ")
+        unicorn_colors = [
+            "white", "black", "brown",
+            "golden", "glowing", "silver"]
+        unicorn_breed = [
+            "Pegasus", "Unicorn", "Alicorn"
+        ]
+        unicorn_type = random.choice(unicorn_colors) + " " + random.choice(unicorn_breed)
+        unicorn_obj = Unicorn(self.new_player, ..., unicorn_name.capitalize(), unicorn_type)
+        return unicorn_obj
+
+    def create_plant(self) -> Plant:
+        print(".––––––––––– *")
+        plant_name = input("\n|      Your new plant is called: ")
+        plant_types = [
+                "Sunflower", "Hortenzia", "Delphinium",
+                "Hyacinth", "Tulip", "Daphodil"
+            ]
+        plant_type = random.choice(plant_types)
+        plant_obj = Plant(self.new_player, ..., plant_name.capitalize(), plant_type)
+        return plant_obj
+
+    def create_animal(self) -> Animal:
+        animal_name = input("\n|      Your new animal is called: ")
+        animal_types = [
+            "Wolf", "Crocodile", "Cow", "Bear",
+            "Donkey", "Goat", "Tiger", "Owl",
+            "Zebra", "Capybara"
+        ]
+        animal_type = random.choice(animal_types)
+        animal_obj = Animal(self.new_player, ..., animal_name.capitalize(), animal_type)
+        return animal_obj
+
+    def is_valid_input(self, inp: int) -> bool:
+        try:
+            int(inp)
+            return True
+        except ValueError:
+            return False
+
+    def print_banner(self) -> None:
+        print("\n"
+                "\n      ≥––––––––––––––––––––––––––––––––––≤" \
+                "\n      /|                                |\\" \
+                "\n     / |   W̫̦ͤͫE͚̠͌L͉̜ͮ̂C̬̯̏̄OM̝̦ͬE̋ T͇O̠͔ Tͪ̆H̆Ë͕̦͌ W̙͉̑͐IͬZ͖̲̉A̱̪̿R̳͂̒D͚̳͊ͦ F̬ͅA̗̽ͩR̘͖M͈ͦ   | \\"
+                "\n ___/  |                                |  \\___" \
+                "\n \\    >–––––––––––––––––––––––––––––––––<     /" \
+                "\n /___/                                   \\____\\")
+
+        print()
+        print("         ", end="")
+        input('Preͭs͇̅s̭ e̲nt̳eͮͅr͉̓ ť̝o̍ s̠ͨta̭r̂t t̟he̬ g̯aͫme')
+        print()
+
+    def print_goodbye(self, new_player: Player) -> None:
+        # player info
+        #new_player.player_info()
+        print(
+            "\n           ≥––––––––––––––––––––––≤" \
+            "\n           /|                    |\\" \
+            "\n          / |   Ṣ̵̣̜̾͊ẹ̵̲̜̏̽ͮͅe̸͓ y͎̟͉̋ö̸̙̙̝̍ͣͥű͈̲̪ l̝̩̻͕ͨ̃̔̍á̧͋̀̒t̫̘͉̪͛e̵͕̳͙͙ŗ͇̹̣̰!̬̻͎̉ͫ̆   | \\"
+            "\n      ___/  |                    |  \\___" \
+            "\n      \\    >––––––––––––––––––––––<     /" \
+            "\n      /___/                        \\____\\"
+            "\n\n\n")
+
+
 
 
 
 if __name__ == "__main__":
     print(" <i>New Game</i>\n")
-    
-    player_name = input("C̙a̩ͧs̲ť a n̐a͖m̈e̠: ")
-    title = input("C̅a͆sͥt͉ͤ yo͆u̘ͯr̈ tͦi̋t̏l̺͆e̅:̩̽ ")
 
-    player1 = Player(player_name, title)
+    try:
+        game = Loop()
+        game.main_loop()
+    except KeyboardInterrupt:
+        print("\n"
+        "\n      ≥–––––––––––––––––––––––––––––––––––––––––––––––≤" \
+        "\n     / |   W̦iz̋a̲ͥrd H̖ͦi͕͐nt͎͗: Magical ctrl+C intervention  | \\"
+        "\n ___/  |                 C you later!                |  \\___" \
+        "\n \\    >–––––––––––––––––––––––––––––––––––––––––––––––<     /" \
+        "\n /___/                                                 \\____\\")
 
-    """player1.player_info()
+    """player1 = Player(player_name, title)
+
+    player1.player_info()
     player1.rules()
     player1.introduction()
-    player1.player_info()"""
+    player1.player_info()
     
 
     dragon_name = input("\nYour new dragon is called: ")
@@ -513,3 +907,23 @@ if __name__ == "__main__":
     plant_obj.show()
     plant_obj.aging()
     plant_obj.feed()
+
+
+    animal_name = input("\nYour new animal is called: ")
+    animal_types = [
+        "Wolf", "Crocodile", "Cow", "Bear",
+        "Donkey", "Goat", "Tiger", "Owl",
+        "Zebra", "Capybara"
+    ]
+    animal_type = random.choice(animal_types)
+    animal_obj = Animal(player1, ..., animal_name.capitalize(), animal_type)
+    animal_obj.show()
+    animal_obj.feed()
+    animal_obj.aging()
+    try:
+        animal_obj.evolution()
+    except ValueError as error:
+        print(error)"""
+
+
+

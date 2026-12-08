@@ -3,15 +3,9 @@
 # achievements
 # rules
 # fonts where else needed
-# Game loop \>
+# colors for some words
+# Game loop \> opt 2
 # At the end not pass empty strings?
-# Number of pets counter
-# Health bars
-# Display all methods
-# Menu and banners
-# Achievements manager, list all possible achievements with XXXX
-# Animal evolution
-# Having main function with smaller calls
 
 import random
 from enum import Enum
@@ -157,6 +151,7 @@ class Player:
         self.new_achievement = Achievements()
         self.day = 0
         self.creatures = []
+        self.accepted = False
 
         common_titles = [
             "Mr", "Mrs", "Ms", "Dr", "Prof", "Queen", "King"]
@@ -171,25 +166,27 @@ class Player:
         print("|| You are a wizard who is looking for pets ||")
         print("+++ Some rules +++")
         print(" ... \n")
-        while True:
-        # Handle achievements
-            print(".–––––––––––")
-            print("|      ")
-            answer = input("|      Do you accept ṱ̂e̔r͔ms̩ and co̬ͦnd͍it̲i̟oň̰s̬? [y/n]: ")
-            if answer == "n" \
-                and AchievementsList.REBEL.value \
-                    not in self.new_achievement.list_secret():
-                self.new_achievement.secret_unlock(AchievementsList.REBEL.value)
-            elif answer != "y":
-               # print("|      Yes or no? Y or N? y or n?")
-                print(
-                    "\n .––––––––––––––––––––––––––––––––––––––––." \
-                    "\n[        Yes or no? Y or N? y or n?        ]" \
-                    "\n ˚––––––––––––––––––––––––––––––––––––––––˚\n")
-            else:
-                print()
-                break
-            continue
+        if not self.accepted:
+            while True:
+            # Handle achievements
+                print(".–––––––––––")
+                print("|      ")
+                answer = input("|      Do you accept ṱ̂e̔r͔ms̩ and co̬ͦnd͍it̲i̟oň̰s̬? [y/n]: ")
+                if answer == "n" \
+                    and AchievementsList.REBEL.value \
+                        not in self.new_achievement.list_secret():
+                    self.new_achievement.secret_unlock(AchievementsList.REBEL.value)
+                elif answer != "y":
+                # print("|      Yes or no? Y or N? y or n?")
+                    print(
+                        "\n .––––––––––––––––––––––––––––––––––––––––." \
+                        "\n[        Yes or no? Y or N? y or n?        ]" \
+                        "\n ˚––––––––––––––––––––––––––––––––––––––––˚\n")
+                else:
+                    print()
+                    self.accepted = True
+                    break
+                continue
             
 
     def introduction(self) -> None:
@@ -342,11 +339,11 @@ class Pets:
         self.ress = 0
 
     def show(self) -> None:
-        print("Creature Type:", self.creature_type)
+        print("|    Creature Type:", self.creature_type)
 
     def aging(self) -> None:
         while True:
-            print(f"How much has {self.creature_name} aged?", end=" ")
+            print(f"|    How much has {self.creature_name} aged?", end=" ")
             try:
                 new_age = int(input())
             except ValueError:
@@ -678,17 +675,17 @@ class Loop:
         self.new_player.rules()
         while True:
             inp = input(
-                "\n.__________." \
+                "\033[36m\n.__________." \
                 "\n|"
-                "\n|      List of possible actions:" \
-                "\n|      1. Create a pet" \
-                "\n|      2. Take care of existing pets" \
-                "\n|      3. Get progress info" \
-                "\n|      4. Read rules" \
-                "\n|      5. Quit the game" \
-                "\n|      Choose a number: "
-                "\n|"
-                "\n.__________.\n\n"
+                "\n\033[36m|      \033[35mList of possible actions:\033[1m" \
+                "\n\033[36m|      \033[37m1. Create a pet\033[1m" \
+                "\n\033[36m|      \033[37m2. Take care of existing pets\033[1m" \
+                "\n\033[36m|      \033[37m3. Get progress info\033[1m" \
+                "\n\033[36m|      \033[37m4. Read rules\033[1m" \
+                "\n\033[36m|      \033[37m5. Quit the game\033[1m" \
+                "\n\033[36m|      \033[35mChoose a number: \033[1m"
+                "\n\033[36m|"
+                "\n\033[36m.__________.\n\n\033[1m"
             )
             if not self.is_valid_input(inp):
                 print(
@@ -701,12 +698,15 @@ class Loop:
                 if choice == 1:
                     self.create_pets()
             #    elif choice == 2:
+                    # show, feed, age
+                    # how to get the exact objects from the list
 
                 elif choice == 3:
                     self.new_player.show_progress()
                 #    self.new_player.player_info()
 
-              #  elif choice == 4:
+                elif choice == 4:
+                    self.new_player.rules()
 
                 elif choice == 5:
                     break
@@ -725,17 +725,17 @@ class Loop:
     def create_pets(self) -> None:
         while True:
             pet = input(
-                "\n.__________." \
-                "\n|"
-                "\n|      Get a new:" \
-                "\n|      1. Dragon" \
-                "\n|      2. Unicorn" \
-                "\n|      3. Plant" \
-                "\n|      4. Animal" \
-                "\n|      5. Quit" \
-                "\n|      Choose a number: " \
-                "\n|"
-                "\n.__________.\n\n"
+                "\033[36m\n.__________." \
+                "\n\033[36m|"
+                "\n\033[36m|      \033[35mGet a new:\033[1m" \
+                "\n\033[36m|      \033[37m1. Dragon\033[1m" \
+                "\n\033[36m|      \033[37m2. Unicorn\033[1m" \
+                "\n\033[36m|      \033[37m3. Plant\033[1m" \
+                "\n\033[36m|      \033[37m4. Animal\033[1m" \
+                "\n\033[36m|      \033[37m5. Quit\033[1m" \
+                "\n\033[36m|      \033[35mChoose a number: \033[1m" \
+                "\n\033[36m|"
+                "\n\033[36m.__________.\n\n\033[1m"
             )
             if not self.is_valid_input(pet):
                 print(
@@ -825,13 +825,13 @@ class Loop:
             return False
 
     def print_banner(self) -> None:
-        print("\n"
+        print("\n\033[35m"
                 "\n      ≥––––––––––––––––––––––––––––––––––≤" \
                 "\n      /|                                |\\" \
                 "\n     / |   W̫̦ͤͫE͚̠͌L͉̜ͮ̂C̬̯̏̄OM̝̦ͬE̋ T͇O̠͔ Tͪ̆H̆Ë͕̦͌ W̙͉̑͐IͬZ͖̲̉A̱̪̿R̳͂̒D͚̳͊ͦ F̬ͅA̗̽ͩR̘͖M͈ͦ   | \\"
                 "\n ___/  |                                |  \\___" \
                 "\n \\    >–––––––––––––––––––––––––––––––––<     /" \
-                "\n /___/                                   \\____\\")
+                "\n /___/                                   \\____\\\033[0m")
 
         print()
         print("         ", end="")
@@ -842,13 +842,13 @@ class Loop:
         # player info
         #new_player.player_info()
         print(
-            "\n           ≥––––––––––––––––––––––≤" \
+            "\n\033[35m           ≥––––––––––––––––––––––≤" \
             "\n           /|                    |\\" \
             "\n          / |   Ṣ̵̣̜̾͊ẹ̵̲̜̏̽ͮͅe̸͓ y͎̟͉̋ö̸̙̙̝̍ͣͥű͈̲̪ l̝̩̻͕ͨ̃̔̍á̧͋̀̒t̫̘͉̪͛e̵͕̳͙͙ŗ͇̹̣̰!̬̻͎̉ͫ̆   | \\"
             "\n      ___/  |                    |  \\___" \
             "\n      \\    >––––––––––––––––––––––<     /" \
             "\n      /___/                        \\____\\"
-            "\n\n\n")
+            "\033[0m\n\n\n")
 
 
 
@@ -861,12 +861,12 @@ if __name__ == "__main__":
         game = Loop()
         game.main_loop()
     except KeyboardInterrupt:
-        print("\n"
+        print("\n\033[36m"
         "\n      ≥–––––––––––––––––––––––––––––––––––––––––––––––≤" \
         "\n     / |   W̦iz̋a̲ͥrd H̖ͦi͕͐nt͎͗: Magical ctrl+C intervention  | \\"
         "\n ___/  |                 C you later!                |  \\___" \
         "\n \\    >–––––––––––––––––––––––––––––––––––––––––––––––<     /" \
-        "\n /___/                                                 \\____\\")
+        "\n /___/                                                 \\____\\\033[0m")
 
     """player1 = Player(player_name, title)
 

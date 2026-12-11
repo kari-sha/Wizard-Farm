@@ -6,6 +6,7 @@ import time
 from enum import Enum
 from abc import ABC, abstractmethod
 
+
 class Category(Enum):
     MASTER = "Master"
     ADVANCED = "Advanced"
@@ -27,7 +28,7 @@ class AchievementsList(Enum):
     Dragon:
         Parent of the Dragon -- get your first dragon
         Scale Collector -- collect 5 dragons
-    
+
     Unicorn:
         My little Unicorn -- get your first unicorn
         Universal Collector -- collect 5 unicorns
@@ -44,7 +45,7 @@ class AchievementsList(Enum):
     Trade:
         Merchant I -- exchange or sell one pet
         Merchant II -- exchange or sell 10 pets
-    
+
 
     Secret:
     Player creation:
@@ -62,7 +63,7 @@ class AchievementsList(Enum):
     Unlocked all secret achievements:
         No secrets -- unlock all secret achievements
 
-    
+
     SECRET TEMPLATE:
     print("*** Secret Achievement Unlocked! ***")
     print(f"Category '{Achievements.NAME.value}'")
@@ -90,57 +91,57 @@ class AchievementsList(Enum):
 
 
 class Achievements:
-        TOTAL = 10
-        TOTAL_SECRET = 4
-        
-        def __init__(self) -> None:
-            self.player_achievements = []
-            self.secret_achievements = []
-            self.new_achievement = "None"
+    TOTAL = 10
+    TOTAL_SECRET = 4
 
-        def unlock(self, achievement_title: str) -> None:
-            self.player_achievements.append(achievement_title)
-            time.sleep(0.2)
-            print("\033[32m\n.=============== !!")
-            print("|    A̮̿ch͖i͋ẻ̖v̱e̤m͚ēn͕͐t U͎nͥlo̭ͣc͖͋kedͭ!")
-            print(f"|    *** New badge '{achievement_title}' ", end='')
-            print("was added to the collection ***\n\033[0m\033[36m")
-            time.sleep(0.3)
+    def __init__(self) -> None:
+        self.player_achievements = []
+        self.secret_achievements = []
+        self.new_achievement = "None"
 
-        def secret_unlock(self, achievement_title: str) -> None:
-            self.secret_achievements.append(achievement_title)
-            time.sleep(0.2)
-            print("\033[34m\n.=============== ¡¡")
-            print("|    Se̮̽c͖re̩t̠ͮ A̎c̤͆h̝͒ie̪vͦe̺m̞̊e̎n̍t̑ U̲ͦn̠̽lͯo̭ckͬed͉̅!")
-            print(f"|    *** New Badge '{achievement_title}' ", end='')
-            print("was added to the collection ***\033[0m\033[36m\n")
-            time.sleep(0.3)
+    def unlock(self, achievement_title: str) -> None:
+        self.player_achievements.append(achievement_title)
+        time.sleep(0.2)
+        print("\033[32m\n.=============== !!")
+        print("|    A̮̿ch͖i͋ẻ̖v̱e̤m͚ēn͕͐t U͎nͥlo̭ͣc͖͋kedͭ!")
+        print(f"|    *** New badge '{achievement_title}' ", end='')
+        print("was added to the collection ***\n\033[0m\033[36m")
+        time.sleep(0.3)
 
-            if len(self.secret_achievements) == self.TOTAL_SECRET:
-                self.player_achievements.append(AchievementsList.NOSECRETS.value)
+    def secret_unlock(self, achievement_title: str) -> None:
+        self.secret_achievements.append(achievement_title)
+        time.sleep(0.2)
+        print("\033[34m\n.=============== ¡¡")
+        print("|    Se̮̽c͖re̩t̠ͮ A̎c̤͆h̝͒ie̪vͦe̺m̞̊e̎n̍t̑ U̲ͦn̠̽lͯo̭ckͬed͉̅!")
+        print(f"|    *** New Badge '{achievement_title}' ", end='')
+        print("was added to the collection ***\033[0m\033[36m\n")
+        time.sleep(0.3)
 
-        def show_achievements(self) -> None:
-            print(".", "-"*10)
-            print("|    Achievements collected ", end='')
-            print(f"{len(self.player_achievements)} / {self.TOTAL}: ")
-            print("|    {- ", end='')
-            print(*self.player_achievements, sep=", ", end='')
-            print(" -}")
+        if len(self.secret_achievements) == self.TOTAL_SECRET:
+            self.player_achievements.append(AchievementsList.NOSECRETS.value)
 
-            print(".", "-"*10)
-            print("|    Secret Achievements collected ", end='')
-            print(f"{len(self.secret_achievements)} / {self.TOTAL_SECRET}: ")
-            print("|    {~ ", end='')
-            print(*self.secret_achievements, sep=", ", end='')
-            print(" ~}")
-            print(".", "-"*10)
-            print("\033[0m\033[36m")
+    def show_achievements(self) -> None:
+        print(".", "-"*10)
+        print("|    Achievements collected ", end='')
+        print(f"{len(self.player_achievements)} / {self.TOTAL}: ")
+        print("|    {- ", end='')
+        print(*self.player_achievements, sep=", ", end='')
+        print(" -}")
 
-        def list_achievements(self) -> list[str]:
-            return self.player_achievements
+        print(".", "-"*10)
+        print("|    Secret Achievements collected ", end='')
+        print(f"{len(self.secret_achievements)} / {self.TOTAL_SECRET}: ")
+        print("|    {~ ", end='')
+        print(*self.secret_achievements, sep=", ", end='')
+        print(" ~}")
+        print(".", "-"*10)
+        print("\033[0m\033[36m")
 
-        def list_secret(self) -> list[str]:
-            return self.secret_achievements
+    def list_achievements(self) -> list[str]:
+        return self.player_achievements
+
+    def list_secret(self) -> list[str]:
+        return self.secret_achievements
 
 
 class Player:
@@ -157,30 +158,29 @@ class Player:
             "Mr", "Mrs", "Ms", "Dr", "Prof", "Queen", "King"]
 
         if (self.title in common_titles) \
-            and (AchievementsList.CREATIVE.value not in self.new_achievement.list_secret()):
+                and (AchievementsList.CREATIVE.value not in self.new_achievement.list_secret()):
             self.new_achievement.secret_unlock(AchievementsList.CREATIVE.value)
-
 
     def rules(self) -> None:
         time.sleep(1)
         print("\n\033[33m.---------- ¡¡\n" \
-        "|\n"
-        "|      We̼l͇ͩco̹̐me̲ W̗i̻̽zͧa̦ṛ͛dͅ!̍ͅ\n" \
-        "|")
+            "|\n"
+            "|      We̼l͇ͩco̹̐me̲ W̗i̻̽zͧa̦ṛ͛dͅ!̍ͅ\n" \
+            "|")
         print("|      You are a wizard who is looking for companions.\n" \
         "|")
         print("|      Your goal is to take care of your pets\n" \
-        "|      while collecting achievements.\n" \
-        "|\n" \
-        "|      You are controlling everything with a keyboard.\n" \
-        "|\n" \
-        "|      Further instructions will be given to you along the way.\n" \
-        "|\n" \
-        "|      Be nice and check out different options.\n" \
-        "|\n" \
-        "|      Ad͆d͔it͐i̪ȏn̳̿a̤l:̄ T͒r̃y̓ brḛ̾a̻ki̮̔ng͕ t̂h̼̆e͂ͅ g͕aḿ̩ḛ̒ a̓n̲͛d re̗͛p͚͋o̓r͎͋t b̼̊u̯g̦s.͕\n" \
-        "|\n" \
-        ".---------- !!\033[0m\033[36m\n")
+            "|      while collecting achievements.\n" \
+            "|\n" \
+            "|      You are controlling everything with a keyboard.\n" \
+            "|\n" \
+            "|      Further instructions will be given to you along the way.\n" \
+            "|\n" \
+            "|      Be nice and check out different options.\n" \
+            "|\n" \
+            "|      Ad͆d͔it͐i̪ȏn̳̿a̤l:̄ T͒r̃y̓ brḛ̾a̻ki̮̔ng͕ t̂h̼̆e͂ͅ g͕aḿ̩ḛ̒ a̓n̲͛d re̗͛p͚͋o̓r͎͋t b̼̊u̯g̦s.͕\n" \
+            "|\n" \
+            ".---------- !!\033[0m\033[36m\n")
         if not self.accepted:
             while True:
                 print("\033[36m.–––––––––––")
@@ -263,7 +263,7 @@ class Player:
             else:
                 print("|      ")
                 if experience == 100 \
-                    and AchievementsList.WHISPERER.value not in self.new_achievement.list_secret():
+                        and AchievementsList.WHISPERER.value not in self.new_achievement.list_secret():
                     self.new_achievement.secret_unlock(AchievementsList.WHISPERER.value)
                 elif 8 < experience <= 10:
                     print(f"|      \033[31mC͇̱̏at̟͌͛e̯͑ͮg̾ͧo͉r̰̤y̥̝̋ '{Category.MASTER.value}'\033[0m\033[36m")
@@ -280,7 +280,6 @@ class Player:
                         "\n ˚–––––––––––––––––––––––––––––––––––––––––––––––––––˚")
                     continue
                 break
-
 
     def show_progress(self) -> None:
         self.day += 1
@@ -336,7 +335,7 @@ class Player:
 
 class Pets(ABC):
     def __init__(self, player: Player, creature_type: str, \
-                 creature_name: str, age: int=0) -> None:
+                 creature_name: str, age: int = 0) -> None:
         self.player = player
         self.creature_type = creature_type
         self.creature_name = creature_name
@@ -422,16 +421,15 @@ class Pets(ABC):
             elif food_choice == 5:
                 print(f"|      \033[37m{self.creature_name} quickly munched on some {opt[4].lower()}.\033[0m\033[36m")
                 print("\n" \
-                "\n\033[36m .––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––." \
-                "\n[\033[35m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ you cannot give snacks two times in a row    \033[0m\033[36m]" \
-                "\n ˚––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
+                    "\n\033[36m .––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––." \
+                    "\n[\033[35m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ you cannot give snacks two times in a row    \033[0m\033[36m]" \
+                    "\n ˚––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––˚")
                 self.snacks = 0
                 continue
             else:
                 print(f"|      \033[37m{self.creature_name} has eaten {opt[food_choice - 1].lower()}.\033[0m\033[36m")
             self.snacks = 1
             print()
-            
 
     def potions(self) -> None:
         effects = [
@@ -460,7 +458,7 @@ class Pets(ABC):
 
 class Dragon(Pets):
     def __init__(self, player: Player, creature_type: str, creature_name: str,\
-                 age: int=0, dragon_type: str="fire") -> None:
+                 age: int = 0, dragon_type: str = "fire") -> None:
         super().__init__(player, creature_type, creature_name, age)
         self.creature_type = "Dragon"
         self.dragon_type = dragon_type
@@ -1000,17 +998,14 @@ class Loop:
             "\033[0m\n\n\n")
 
 
-
-
-
 if __name__ == "__main__":
     try:
         game = Loop()
         game.main_loop()
     except KeyboardInterrupt:
         print("\n\033[36m"
-        "\n      ≥–––––––––––––––––––––––––––––––––––––––––––––––≤" \
-        "\n     / |\033[35m   W̦iz̋a̲ͥrd H̖ͦi͕͐nt͎͗: Magical ctrl+C intervention  \033[0m\033[36m| \\"
-        "\n ___/  |\033[35m                 C you later!                \033[0m\033[36m|  \\___" \
-        "\n \\    >–––––––––––––––––––––––––––––––––––––––––––––––<     /" \
-        "\n /___/                                                 \\____\\\033[0m")
+            "\n      ≥–––––––––––––––––––––––––––––––––––––––––––––––≤" \
+            "\n     / |\033[35m   W̦iz̋a̲ͥrd H̖ͦi͕͐nt͎͗: Magical ctrl+C intervention  \033[0m\033[36m| \\"
+            "\n ___/  |\033[35m                 C you later!                \033[0m\033[36m|  \\___" \
+            "\n \\    >–––––––––––––––––––––––––––––––––––––––––––––––<     /" \
+            "\n /___/                                                 \\____\\\033[0m")

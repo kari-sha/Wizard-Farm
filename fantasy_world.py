@@ -497,7 +497,7 @@ class Unicorn(Pets):
 
     def show(self) -> None:
         super().show()
-        print("|      \033[37mUnicorn type:\033[0m\033[36m]", self.uni_type)
+        print("|      \033[37mUnicorn type:\033[0m\033[36m", self.uni_type)
 
     def aging(self):
         return super().aging()
@@ -726,7 +726,7 @@ class Loop:
             if not self.is_valid_input(inp):
                 print(
                     "\n .–––––––––––––––––––––––––––––––––––––––––––." \
-                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m]" \
+                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m\033[36m]" \
                     "\n\033[36m ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 continue
             else:
@@ -750,7 +750,7 @@ class Loop:
                         if not self.is_valid_input(pet_inp):
                             print(
                                 "\n\033[36m .–––––––––––––––––––––––––––––––––––––––––––." \
-                                "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m]" \
+                                "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m\033[36m]" \
                                 "\n\033[36m ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                             continue
                         pet_choice = int(pet_inp)
@@ -815,7 +815,7 @@ class Loop:
             if not self.is_valid_input(pet):
                 print(
                     "\n\033[36m .–––––––––––––––––––––––––––––––––––––––––––." \
-                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m]" \
+                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m\033[36m]" \
                     "\n\033[36m ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 continue
             else:
@@ -861,8 +861,8 @@ class Loop:
         print("\033[36m.––––––––––– *")
         unicorn_name = input("\n|      \033[37mYour new unicorn is called: ")
         unicorn_colors = [
-            "white", "black", "brown",
-            "golden", "glowing", "silver"]
+            "White", "Black", "Brown",
+            "Golden", "Glowing", "Silver"]
         unicorn_breed = [
             "Pegasus", "Unicorn", "Alicorn"
         ]
@@ -947,13 +947,13 @@ class Loop:
             if not self.is_valid_input(action):
                 print(
                     "\n\033[36m .–––––––––––––––––––––––––––––––––––––––––––." \
-                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m]" \
+                    "\n[\033[37m    Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ Pick an availiable number   \033[0m\033[36m]" \
                     "\n\033[36m ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 continue
             if not 1 <= int(action) <= max_opt:
                 print(
                     "\n\033[36m .–––––––––––––––––––––––––––––––––––––––––––." \
-                    "\n[\033[37m     Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ There is no such option    \033[0m]" \
+                    "\n[\033[37m     Ẉiza̻r͇d̼ Hͯi̲n̖t̹:̑ There is no such option    \033[0m\033[36m]" \
                     "\n\033[36m ˚–––––––––––––––––––––––––––––––––––––––––––˚")
                 continue
             else:
